@@ -1,4 +1,4 @@
-# 🏋️ Apna AI Coach — Real-Time AI Gym Trainer
+# 🏋️ Suvi AI — Real-Time AI Gym Trainer
 
 A real-time AI fitness trainer powered by **Computer Vision** and **Generative AI**. It tracks your body pose via live webcam, counts reps, detects exercise form errors using joint-angle geometry, logs workout sets to SQLite, and delivers spoken coaching cues using **Groq (Llama 3.3 70B)** and **Text-to-Speech**.
 

@@ -1,4 +1,4 @@
-# Project Context: AI Gym Trainer (Apna AI Coach)
+# Project Context: AI Gym Trainer (Suvi AI)
 
 > **Purpose of this file:** Comprehensive technical and architectural reference for AI assistants and developers working on this repository. It captures the current codebase structure, runtime flow, known bugs, architectural decisions, and target roadmap.
 
@@ -6,7 +6,7 @@
 
 ## 1. Project Overview
 
-**Apna AI Coach** is a real-time AI fitness trainer that uses live webcam video to detect human body poses, count repetitions, evaluate exercise form using biomechanical joint-angle rules, log workout sets to a database, and deliver proactive spoken coaching cues via an LLM + Text-to-Speech pipeline.
+**Suvi AI** is a real-time AI fitness trainer that uses live webcam video to detect human body poses, count repetitions, evaluate exercise form using biomechanical joint-angle rules, log workout sets to a database, and deliver proactive spoken coaching cues via an LLM + Text-to-Speech pipeline.
 
 ### Developer & Target Positioning
 - **Target Roles:** AI Engineer, AI Full-Stack Engineer, Generative AI Engineer.

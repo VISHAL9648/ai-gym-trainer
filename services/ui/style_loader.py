@@ -11,7 +11,7 @@ def load_css(file_path):
 
 
 def inject_local_font(font_path, font_name):
-    if not os.path.exists(font_path):
+    if not os.path.exists(font_path) or os.path.getsize(font_path) == 0:
         return
     
     with open(font_path, "rb") as f:
@@ -34,12 +34,20 @@ def inject_local_font(font_path, font_name):
 
 def inject_webrtc_styles():
     font_path = os.path.join(os.getcwd(), "static", "AdobeClean.otf")
-    
-    if not os.path.exists(font_path):
-        return
+    has_font = os.path.exists(font_path) and os.path.getsize(font_path) > 0
+    font_face_css = ""
 
-    with open(font_path, "rb") as font_file:
-        encoded_font = base64.b64encode(font_file.read()).decode()
+    if has_font:
+        with open(font_path, "rb") as font_file:
+            encoded_font = base64.b64encode(font_file.read()).decode()
+        font_face_css = f"""
+            @font-face {{
+                font-family: 'AdobeClean';
+                src: url('data:font/otf;base64,{encoded_font}') format('opentype');
+                font-weight: 100 900;
+                font-style: normal;
+            }}
+        """
 
     components.html(
         f"""
@@ -53,19 +61,23 @@ def inject_webrtc_styles():
                     const style = doc.createElement('style');
                     style.id = 'webrtc-custom-styles';
                     style.textContent = `
-                        @font-face {{
-                            font-family: 'AdobeClean';
-                            src: url('data:font/otf;base64,{encoded_font}') format('opentype');
-                            font-weight: 100 900;
-                            font-style: normal;
-                        }}
+                        {font_face_css}
                         .MuiButtonBase-root,
                         .MuiButton-root,
                         .MuiButton-contained,
                         .MuiButton-text {{
-                            border-radius: 0 !important;
-                            font-family: 'AdobeClean', sans-serif !important;
-                            letter-spacing: 0.05em !important;
+                            border-radius: 10px !important;
+                            background-color: #4F46E5 !important;
+                            color: #FFFFFF !important;
+                            font-family: 'AdobeClean', 'Inter', 'Segoe UI', sans-serif !important;
+                            font-weight: 600 !important;
+                            letter-spacing: 0.03em !important;
+                            transition: background-color 0.2s ease, transform 0.15s ease !important;
+                        }}
+                        .MuiButtonBase-root:hover,
+                        .MuiButton-root:hover {{
+                            background-color: #4338CA !important;
+                            transform: translateY(-1px);
                         }}
                     `;
                     doc.head.appendChild(style);

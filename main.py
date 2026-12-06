@@ -22,7 +22,7 @@ load_dotenv()
 def main():
     st.set_page_config(
         page_icon="🏋️‍♀️",
-        page_title="AI Real-time GYM Coach",
+        page_title="Suvi AI — Real-Time GYM Coach",
         initial_sidebar_state="expanded",
         layout="centered"
     )
@@ -54,7 +54,7 @@ def main():
     workout_started = st.session_state.get("workout_started", False)
     
     with st.sidebar:
-        st.title("🏋️‍♂️ Apna AI Coach")
+        st.title("🏋️‍♂️ Suvi AI")
 
         if st.session_state.username:
             st.caption(f"👤 Login as {st.session_state.username}")
@@ -167,7 +167,7 @@ def main():
                 st.metric("Torso Angle", f"{st.session_state.torso_angle}°")
                 st.metric("Balance Status", st.session_state.balance_status)
 
-    st.title("AI Real-time GYM Coach")
+    st.title("Suvi AI — Real-Time GYM Coach")
     st.markdown("#### Real-time pose detection with proactive AI voice coaching")
  
     if st.session_state.get("audio_to_play"):
@@ -181,18 +181,20 @@ def main():
         st.markdown(
             """
             <div style="
-                border: 10px dashed #444;
-                border-radius: 0px;
+                background: linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 100%);
+                border: 2px dashed #818CF8;
+                border-radius: 16px;
                 padding: 48px 32px;
                 text-align: center;
-                color: #888;
-                margin-top: 32px;
-                margin-bottom: 32px;
+                color: #475569;
+                margin-top: 28px;
+                margin-bottom: 28px;
+                box-shadow: 0 8px 24px rgba(79, 70, 229, 0.08);
             ">
-                <h2 style="color:#ccc; margin-bottom:8px;">👈 Set your workout plan</h2>
-                <p style="font-size:1.05rem;">
+                <h2 style="color:#312E81; margin-bottom:10px;">👈 Set your workout plan</h2>
+                <p style="font-size:1.05rem; color:#475569;">
                     Choose your exercise, sets and reps in the sidebar,<br>
-                    then click <strong>Start Workout</strong> to activate the camera and AI coach.
+                    then click <strong style="color:#4F46E5;">Start Workout</strong> to activate the camera and AI coach.
                 </p>
             </div>
             """,
