@@ -6,6 +6,7 @@
 
 # Python Virtual Environments
 .venv/
+backend/.venv/
 venv/
 env/
 ENV/
@@ -27,6 +28,8 @@ data.db
 
 # ML Model Binaries (9.4 MB - keep commented out if deploying directly to Streamlit Cloud)
 ml_models/*.task
+frontend/public/models/*.task
+frontend/public/wasm/
 
 # Frontend / Next.js (for Phase 2)
 node_modules/

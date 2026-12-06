@@ -140,9 +140,8 @@ These issues exist in the current repository and must be fixed before running or
 - **Styling / UI:** **Tailwind CSS + shadcn/ui**
 - **Browser Computer Vision:** **`@mediapipe/tasks-vision`** running on `<video>` + `<canvas>` on the client device (reduces backend server video-processing cost by ~90%)
 - **State Management:**
-  - **No Redux** (30–60 FPS pose/frame data should never be dispatched into Redux).
-  - **`useRef` + `requestAnimationFrame`:** Raw webcam frames, landmarks, and `<canvas>` skeleton rendering.
-  - **Zustand:** Lightweight global workout session & audio/coach state (`workout_started`, `reps`, `sets_completed`, form statuses, TTS audio queue).
+  - **`useRef` + `requestAnimationFrame`:** Raw webcam frames, landmarks, and `<canvas>` skeleton rendering (kept out of Redux to preserve 60 FPS performance).
+  - **Redux Toolkit (`@reduxjs/toolkit` + `react-redux`):** Global workout session, user/plan, and audio/coach state (`workout_started`, `reps`, `sets_completed`, form statuses, TTS audio queue).
   - **TanStack Query (React Query):** Server state (user profile, subscription status, workout history, analytics).
 
 ### Backend, Database & Monetization Stack (`backend/`)
