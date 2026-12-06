@@ -1,0 +1,45 @@
+# Environment & Secrets (NEVER commit API keys)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local Database Files
+*.db
+*.sqlite
+*.sqlite3
+data.db
+
+# ML Model Binaries (9.4 MB - keep commented out if deploying directly to Streamlit Cloud)
+ml_models/*.task
+
+# Frontend / Next.js (for Phase 2)
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+*.tsbuildinfo
+
+# Logs & OS / IDE Files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
