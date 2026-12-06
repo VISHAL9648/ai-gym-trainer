@@ -16,6 +16,9 @@ def initial_session_defaults():
         
         # Workout plan (set before starting)
         "workout_started": False,
+        "voice_coach_enabled": True,
+        "audio_to_play": None,
+        "coach_feedback": "",
         "plan_exercise": "Squats",
         "plan_sets": 3,
         "plan_reps": 10,

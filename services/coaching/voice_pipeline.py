@@ -3,10 +3,15 @@ import streamlit as st
 
 
 class VoicePipeline:
+    COOLDOWN_SECONDS = 15
+    SAME_ISSUE_COOLDOWN_SECONDS = 30
+
     def __init__(self, llm, tts):
         self.llm = llm
         self.tts = tts
-        self.last_spoken_at = 0
+        self.last_spoken_at = 0.0
+        self.last_issue = None
+        self.last_issue_at = 0.0
 
     def _find_form_issue(self, exercise, metrics):
         if "issue" in metrics:
@@ -47,7 +52,6 @@ class VoicePipeline:
 
         elif exercise == "Shoulder Press":
             back_arch = metrics.get("back_arch_status", "")
-            extension = metrics.get("extension_status", "")
             
             if back_arch == "Excessive Arch":
                 return "The user is arching their lower back excessively during the press."
@@ -64,23 +68,30 @@ class VoicePipeline:
         return None
 
     def process_event(self, event, exercise, metrics):
+        if event == "no_pose_detected":
+            return None, "No pose detected! Please step back so your body is visible in the camera."
+
         issue = self._find_form_issue(exercise, metrics)
-
         now = time.time()
+        is_major_event = event in ["workout_started", "set_completed", "workout_completed"]
 
-        is_major_issue = event in ["workout_started", "set_completed", "workout_completed"]
-
-        if not is_major_issue:
+        if not is_major_event:
             if not issue:
                 return None
-            
-            if now - self.last_spoken_at < 5:
+
+            if now - self.last_spoken_at < self.COOLDOWN_SECONDS:
                 return None
-            
+
+            if issue == self.last_issue and (now - self.last_issue_at < self.SAME_ISSUE_COOLDOWN_SECONDS):
+                return None
+
         text = self.llm.give_feedback(event, issue)
         voice = self.tts.speak(text)
 
         self.last_spoken_at = now
+        if issue:
+            self.last_issue = issue
+            self.last_issue_at = now
 
         return voice, text
     

@@ -61,6 +61,12 @@ def main():
 
         st.divider()
 
+        st.toggle(
+            "🎙️ AI Voice Coach",
+            key="voice_coach_enabled",
+            help="Turn off while testing pose & reps to avoid Groq API calls.",
+        )
+
         st.subheader("Workout Plan")
 
         if not workout_started:
@@ -83,7 +89,7 @@ def main():
                 st.session_state.set_cycle_started_at = time.time()
                 st.session_state.last_saved_sets_completed = 0
 
-                if st.session_state.voice_pipeline:
+                if st.session_state.voice_pipeline and st.session_state.get("voice_coach_enabled", True):
                     result = st.session_state.voice_pipeline.process_event(
                         event="workout_started",
                         exercise=plan_exercise,
@@ -108,7 +114,7 @@ def main():
             if end_session_button:
                 st.session_state.workout_started = False
                 
-                if st.session_state.voice_pipeline:
+                if st.session_state.voice_pipeline and st.session_state.get("voice_coach_enabled", True):
                     result = st.session_state.voice_pipeline.process_event(
                         event="workout_completed",
                         exercise=exercise,
